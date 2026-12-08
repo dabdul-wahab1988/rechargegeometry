@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "computation_backend": {
+    "language": "python",
+    "entrypoint": "src/recharge_geometry/cli.py",
+    "dependency_lock": "uv.lock"
+  },
+  "store": {
+    "profile": "local-geopackage",
+    "engine": "sqlite",
+    "location": "results/research.gpkg",
+    "schema_version": "1",
+    "migrations_path": "migrations",
+    "portable_snapshot": "provenance/snapshots/latest/catalog.json"
+  },
+  "artifact_root": "results/artifacts",
+  "required_tables": [
+    "runs",
+    "run_inputs",
+    "parameters",
+    "results",
+    "metrics",
+    "log_events",
+    "artifacts",
+    "software_environments",
+    "exports",
+    "processed_pairs",
+    "splits",
+    "field_scenarios",
+    "witnesses",
+    "simulation_runs",
+    "transfer_results"
+  ],
+  "r_consumer": {
+    "enabled": false,
+    "mode": "read-only"
+  },
+  "qgis_consumer": {
+    "enabled": false,
+    "mode": "read-only"
+  }
+}

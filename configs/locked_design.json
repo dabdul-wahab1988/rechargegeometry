@@ -1,0 +1,93 @@
+{
+  "schema_version": "1.0",
+  "locked_on_utc": "2026-12-04T23:42:00Z",
+  "lock_status": "AGENT_LOCKED_RETROSPECTIVE",
+  "note": "Prior exploratory data summaries seen during kit design; not a pre-registered blind study. Parameters locked prior to running any confirmatory field compatibility or simulation experiments.",
+  "track_d_relock": {
+    "relocked_on_utc": "2026-12-05T11:00:00Z",
+    "status": "USER_APPROVED_TRACK_D_RELOCK",
+    "reason": "Preserve [-30,15]x[-240,120] as B2_wide (M=139/160), add printed [-10,0]x[-80,10] as explicit B2_narrow (M=138/160), run full replicate denominators without subsampling across E02/E03/E06, add rho=0 Gaussian and probability-matched bounded correlated error controls in E06, add interior-overlap E01 fixtures, and quantify 3D chloride eta* and max consensus in E07."
+  },
+  "conditioning_scales_permil": {
+    "d18O": 1.0,
+    "d2H": 8.0,
+    "cl_mg_L": 50.0
+  },
+  "reference_error_halfwidths_permil": {
+    "d18O": 0.2,
+    "d2H": 1.0
+  },
+  "eta_grid": [0.0, 0.25, 0.5, 1.0, 2.0, 4.0, 8.0],
+  "anisotropy_ratios_eH_over_eO": [2.0, 5.0, 10.0],
+  "wet_dry_error_scales": [0.5, 1.0, 2.0],
+  "fraction_scenarios": [
+    {"name": "zero_allowed", "allow_zero": true, "f_min": 0.0, "tier": "primary"},
+    {"name": "strict_positive", "allow_zero": false, "f_min": 0.0, "tier": "secondary"},
+    {"name": "fmin_0.01", "allow_zero": false, "f_min": 0.01, "tier": "sensitivity"},
+    {"name": "fmin_0.05", "allow_zero": false, "f_min": 0.05, "tier": "sensitivity"},
+    {"name": "fmin_0.10", "allow_zero": false, "f_min": 0.10, "tier": "sensitivity"},
+    {"name": "fmin_0.25", "allow_zero": false, "f_min": 0.25, "tier": "sensitivity"}
+  ],
+  "domains_permil": {
+    "unbounded": null,
+    "B1": {"o_min": -15.0, "o_max": 5.0, "h_min": -120.0, "h_max": 40.0},
+    "B2_wide": {"o_min": -30.0, "o_max": 15.0, "h_min": -240.0, "h_max": 120.0},
+    "B2_narrow": {"o_min": -10.0, "o_max": 0.0, "h_min": -80.0, "h_max": 10.0},
+    "auto_expand_factor": 2.0
+  },
+  "shared_seasonal_offsets_permil": {
+    "d18O_shifts": [-0.5, -0.2, 0.0, 0.2, 0.5],
+    "d2H_shifts": [-2.5, -1.0, 0.0, 1.0, 2.5]
+  },
+  "consensus_tie_break": "max_count_then_min_scaled_dist_to_box_center_then_lex_rO_rH",
+  "seeds": {
+    "simulation": 20261204,
+    "noise": 20261205,
+    "holdouts": 20261206,
+    "bootstrap": 20261207
+  },
+  "experiments": {
+    "E01": {
+      "n_random_cross_checks": 1200,
+      "witness_residual_tol_scaled": 1e-8
+    },
+    "E02": {
+      "n_replicates_per_regime": 200,
+      "sample_sizes": [30, 160],
+      "eta_scales": [0.5, 1.0, 2.0],
+      "cluster_separations_scaled": [0.5, 1.0, 2.0, 4.0, 8.0],
+      "f_range": [0.05, 0.80],
+      "tiny_f_range": [0.0, 0.02]
+    },
+    "E03": {
+      "n_replicates": 50,
+      "sample_sizes": [30, 160],
+      "eta_match_tol": 0.002,
+      "cover_timeout_seconds": 120.0
+    },
+    "E04": {
+      "eta_bisect_tol": 0.001,
+      "eta_max_bound": 64.0,
+      "k_cover_values": [1, 2, 3, 4, 5],
+      "cover_timeout_seconds": 120.0
+    },
+    "E05": {
+      "n_folds": 5,
+      "n_bootstrap_communities": 2000
+    },
+    "E06": {
+      "n_replicates_per_mechanism": 200,
+      "sample_size": 160,
+      "evaporation_slopes": [3.0, 4.5, 6.0],
+      "gaussian_rhos": [0.0, 0.5, 0.9],
+      "include_probability_matched_controls": true,
+      "bounded_corr_rho": 0.9,
+      "box95_corr_rho": 0.9
+    },
+    "E07": {
+      "enabled": true,
+      "cl_error_halfwidths_mg_L": [5.0, 15.0],
+      "cl_recharge_bounds_mg_L": [0.0, 100.0]
+    }
+  }
+}

@@ -1,0 +1,22 @@
+# Local raw, private, and generated data/outputs
+inputs/raw/
+data/private/
+data/processed/
+results/
+manuscript/
+provenance/snapshots/
+provenance/run_ledger.csv
+provenance/verification.json
+provenance/release_snapshot.json
+provenance/export_manifest.json
+
+# Python / build / test caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+.coverage.*
+*.egg-info/
+dist/
+build/

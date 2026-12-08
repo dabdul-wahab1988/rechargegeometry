@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "recharge-geometry"
+version = "0.1.0"
+description = "Geometric consistency tests for unobserved common groundwater recharge signatures using paired environmental isotopes"
+requires-python = ">=3.12"
+dependencies = [
+  "matplotlib>=3.11.1",
+  "numpy>=2.4.6",
+  "openpyxl>=3.1.5",
+  "pandas>=2.3.3",
+  "scipy>=1.18.0",
+]
+
+[dependency-groups]
+dev = [
+  "coverage>=7.15.4",
+  "pytest>=9.1.1",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.coverage.run]
+source = ["recharge_geometry"]
+branch = false
+
+[tool.coverage.report]
+show_missing = true
+precision = 2
