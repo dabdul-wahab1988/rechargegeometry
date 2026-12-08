@@ -6,6 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "recharge-geometry"
 version = "0.1.0"
 description = "Geometric consistency tests for unobserved common groundwater recharge signatures using paired environmental isotopes"
+readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
   "matplotlib>=3.11.1",
