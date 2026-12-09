@@ -25,6 +25,9 @@ Geometric consistency tests for unobserved common groundwater recharge signature
 │   └── 001_initial_schema.sql      # SQLite/GeoPackage schema for provenance and results
 ├── provenance/
 │   └── store_manifest.json         # Provenance store configuration
+├── scripts/                        # Post-review diagnostics (f_i, runtime, LMWL, GNIP)
+│   ├── colleague_review_diagnostics.py
+│   └── gnip_climatology_diagnostic.py
 ├── src/
 │   └── recharge_geometry/          # Core package and figure/table generation code
 │       ├── __init__.py
@@ -100,6 +103,17 @@ python generation_script.py
 Generated artifacts:
 - **Figures (PDF + 300-DPI PNG)**: `FIG-1_geometry_illustration`, `FIG-2_synthetic_benchmarks`, `FIG-3_field_trajectories_and_consensus`, `FIG-4_field_scenarios_and_offsets`, `FIG-5_transfer_and_cover`, `FIG-6_alternative_mechanisms`.
 - **Tables (CSV)**: `TAB-1_pair_inventory`, `TAB-2_benchmarks`, `TAB-3_field_primary`, `TAB-S1_field_full_matrix`, `TAB-S2_cover_bounds`, `TAB-S3_transfer`, `TAB-S4_alternatives_and_cl`, `TAB-S5_study_comparison`.
+
+### Post-Review Sensitivity & GNIP Diagnostics
+
+After running `reproduce` or populating `data/processed/pairs.csv` and `results/tables/`, additional diagnostic tables can be generated with:
+
+```bash
+python scripts/colleague_review_diagnostics.py
+python scripts/gnip_climatology_diagnostic.py --wiser-csv /path/to/WISER_data.csv
+```
+
+These scripts compute borehole-level admissible recharge-fraction ($f_i$) distributions with geological/spatial Kruskal–Wallis tests, 2D and 3D runtime/LP-count benchmarks, LMWL corridor and soft-penalty sensitivity frontiers, and transboundary IAEA/WMO WISER GNIP climatology comparisons.
 
 ## Running Tests
 
